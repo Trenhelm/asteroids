@@ -9,8 +9,11 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init
+    pygame.time.Clock()
+    dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     x = 1
+    clock = pygame.time.Clock()
     while x > 0:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -20,6 +23,10 @@ def main():
             pass
         screen.fill("black")
         pygame.display.flip()
+        clock.tick(60)
+        dt = clock.tick(60) / 1000
+        
+        
 
 
 
